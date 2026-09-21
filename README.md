@@ -20,7 +20,7 @@
 
 **关于 Windows 版**：这是 Windows 早期版本，已在真实 Windows 电脑上验证过安装与启动，但覆盖面还不如 macOS 版广，建议先小范围试用。安装包未做代码签名，双击时 Windows SmartScreen 会提示「已阻止未识别的应用」，点「更多信息」→「仍要运行」即可继续。Windows 版还原只输出 Word（docx），不出 PDF。
 
-> 如果你下载过 5.1.0 的 Windows 包：那一版启动会报 `Unable to configure formatter 'default'` 并直接退出，已下架。请下载 5.1.1 或更高版本（上面的直链始终指向最新版）。macOS 的 5.1.0 不受影响。
+> 如果你下载过 5.1.0 的 Windows 包：那一版启动会报 `Unable to configure formatter 'default'` 并直接退出，已下架。请下载 5.1.1 或更高版本（下方「国内下载」的地址始终指向最新版）。macOS 的 5.1.0 不受影响。
 
 每个安装包旁边都有同名的 `.sha256` 文件，用于核对下载是否完整（可选）：
 
@@ -28,25 +28,21 @@
 shasum -a 256 -c LocalPIISanitizer-<版本>-arm64.dmg.sha256
 ```
 
-### 国内加速下载（GitHub 打不开 / 太慢时）
+### 国内下载（推荐，GitHub 打不开 / 太慢时用这里）
 
-以下直链**始终指向最新版本**（经 `releases/latest/download/` 跳转，发新版无需更换），点不开的线路直接换下一条（第三方公共服务，2026-09-08 实测均可达）：
+以下地址是我们自建的下载源（阿里云 OSS + CDN），**始终指向最新版本**，发新版无需更换链接：
 
-**macOS（Apple Silicon）**
+- macOS（Apple Silicon）：<https://dl.socialmore.cn/app/mac/LocalPIISanitizer-arm64.dmg>
+- Windows（64 位）：<https://dl.socialmore.cn/app/win/LocalPIISanitizer-win-x64-Setup.exe>
 
-- [加速线路 1：ghfast.top](https://ghfast.top/https://github.com/halfmoon82/local-pii-sanitizer-releases/releases/latest/download/LocalPIISanitizer-arm64.dmg)
-- [加速线路 2：gh-proxy.com](https://gh-proxy.com/https://github.com/halfmoon82/local-pii-sanitizer-releases/releases/latest/download/LocalPIISanitizer-arm64.dmg)
-- [加速线路 3：ghproxy.net](https://ghproxy.net/https://github.com/halfmoon82/local-pii-sanitizer-releases/releases/latest/download/LocalPIISanitizer-arm64.dmg)
+校验文件在同目录、同名加 `.sha256`：
 
-**Windows（64 位）**
+- <https://dl.socialmore.cn/app/mac/LocalPIISanitizer-arm64.dmg.sha256>
+- <https://dl.socialmore.cn/app/win/LocalPIISanitizer-win-x64-Setup.exe.sha256>
 
-- [加速线路 1：ghfast.top](https://ghfast.top/https://github.com/halfmoon82/local-pii-sanitizer-releases/releases/latest/download/LocalPIISanitizer-win-x64-Setup.exe)
-- [加速线路 2：gh-proxy.com](https://gh-proxy.com/https://github.com/halfmoon82/local-pii-sanitizer-releases/releases/latest/download/LocalPIISanitizer-win-x64-Setup.exe)
-- [加速线路 3：ghproxy.net](https://ghproxy.net/https://github.com/halfmoon82/local-pii-sanitizer-releases/releases/latest/download/LocalPIISanitizer-win-x64-Setup.exe)
+这两个渠道（GitHub Releases 与 dl.socialmore.cn）分发的是**同一份字节完全一致**的安装包。下载后请核对哈希：
 
-加速链路经过第三方服务器中转，下载完成后**请务必核对哈希**，确认文件与 GitHub 官方包完全一致：
-
-1. 下载安装包对应的 `.sha256` 文件（把上面直链末尾的 `.dmg` / `.exe` 换成 `.dmg.sha256` / `.exe.sha256` 即可），与安装包放在同一文件夹；
+1. 从**与安装包相同的地址**下载对应的 `.sha256` 文件（把链接末尾的 `.dmg` / `.exe` 换成 `.dmg.sha256` / `.exe.sha256`），与安装包放在同一文件夹；
 2. macOS：在该文件夹打开终端，执行 `shasum -a 256 -c LocalPIISanitizer-arm64.dmg.sha256`，输出 `OK` 即官方原版，可放心安装；
 3. Windows：在该文件夹打开 PowerShell，执行 `Get-FileHash .\LocalPIISanitizer-win-x64-Setup.exe -Algorithm SHA256`，把输出的哈希与 `.sha256` 文件里的字符串比对，一致即官方原版；
 4. 任何不一致或其它输出，都请不要使用该文件。
