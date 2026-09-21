@@ -30,7 +30,11 @@ shasum -a 256 -c LocalPIISanitizer-<版本>-arm64.dmg.sha256
 
 ### 国内下载（推荐，GitHub 打不开 / 太慢时用这里）
 
-以下地址是我们自建的下载源（阿里云 OSS + CDN），**始终指向最新版本**，发新版无需更换链接：
+**下载页：<https://dl.socialmore.cn/index.html>**
+
+这一页上有两个平台的下载按钮、当前版本的 SHA-256 校验值、核对方法、绕过系统未签名提示的操作步骤，以及产品介绍文档。**始终提供最新版本**，收藏这一个地址就够了。
+
+也可以直接用下面的永久直链（我们自建的下载源，阿里云 OSS + CDN，同样**始终指向最新版本**，发新版无需更换链接）：
 
 - macOS（Apple Silicon）：<https://dl.socialmore.cn/app/mac/LocalPIISanitizer-arm64.dmg>
 - Windows（64 位）：<https://dl.socialmore.cn/app/win/LocalPIISanitizer-win-x64-Setup.exe>
@@ -79,6 +83,7 @@ shasum -a 256 -c LocalPIISanitizer-<版本>-arm64.dmg.sha256
 
 ## 文档
 
+- **[产品介绍文档（.docx）](https://dl.socialmore.cn/docs/本地脱敏-功能实测介绍.docx)**：带真实界面截图的功能说明，四步流程、13 类敏感信息识别、加密映射与还原、外发前的残留复查。这个地址始终提供最新版本。
 - [安装与使用说明（macOS）](INSTALL.md)：系统要求、首次准备、从旧版导入、数据目录、端口占用、激活与续费、卸载、常见问题。
 - [安装与使用说明（Windows）](INSTALL-windows.md)：同上，外加 SmartScreen 提示、WebView2 运行时、与 macOS 版的差异。
 - [如何打开未签名版本](如何打开未签名版本.md)：第一次打开被 macOS 拦住时的四步操作。
